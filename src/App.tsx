@@ -62,9 +62,10 @@ const phoneNumbers = [
   { display: '0733 669 908', international: '+250733669908' },
 ]
 const adminEmail = 'eliasfireplumbing@gmail.com'
+const basePath = import.meta.env.BASE_URL
 
 function App() {
-  const isAdminPage = window.location.pathname.startsWith('/admin')
+  const isAdminPage = window.location.pathname.replace(/\/+$/, '').endsWith('/admin')
   const [copy, setCopy] = useState(defaultCopy)
   const [photos, setPhotos] = useState<Photo[]>(samplePhotos)
   const [chatOpen, setChatOpen] = useState(false)
@@ -357,7 +358,7 @@ function SiteFooter() {
         <div className="footer-column"><strong>Explore</strong><a href="#about">About us</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#contact">Request a quote</a></div>
         <div className="footer-column"><strong>Contact</strong><span>Kigali, Rwanda · Countrywide</span>{phoneNumbers.map((phone) => <a key={phone.international} href={`tel:${phone.international}`}>{phone.display}</a>)}<a href={`mailto:${adminEmail}`}>{adminEmail}</a></div>
       </div>
-      <div className="container footer-bottom"><span>© {new Date().getFullYear()} ELIAS FIRE &amp; PLUMBING LTD</span><a href="/admin">Admin Login <ArrowRight size={14} /></a><span>Plumbing · Fire protection · Maintenance</span></div>
+      <div className="container footer-bottom"><span>© {new Date().getFullYear()} ELIAS FIRE &amp; PLUMBING LTD</span><a href={`${basePath}admin`}>Admin Login <ArrowRight size={14} /></a><span>Plumbing · Fire protection · Maintenance</span></div>
     </footer>
   )
 }
@@ -523,9 +524,9 @@ function AdminPage() {
   if (!sessionUser || !isAdmin) {
     return (
       <main className="admin-login-page">
-        <a className="admin-back" href="/">← Back to website</a>
+        <a className="admin-back" href={basePath}>← Back to website</a>
         <form className="admin-login-card" onSubmit={handleLogin}>
-          <a className="brand" href="/"><span className="brand-mark"><Flame size={23} /><Droplets size={18} /></span><span className="brand-name">ELIAS <b>FIRE &amp; PLUMBING</b><small>ADMINISTRATION</small></span></a>
+          <a className="brand" href={basePath}><span className="brand-mark"><Flame size={23} /><Droplets size={18} /></span><span className="brand-name">ELIAS <b>FIRE &amp; PLUMBING</b><small>ADMINISTRATION</small></span></a>
           <div className="admin-lock"><LockKeyhole size={23} /></div>
           <h1>Administrator login</h1>
           <p>Sign in with the administrator account for this website.</p>
@@ -542,9 +543,9 @@ function AdminPage() {
 
   return (
     <main className="admin-page">
-      <header className="admin-topbar"><a className="brand" href="/"><span className="brand-mark"><Flame size={23} /><Droplets size={18} /></span><span className="brand-name">ELIAS <b>FIRE &amp; PLUMBING</b><small>WEBSITE ADMIN</small></span></a><div className="admin-user"><span>{sessionUser.email}</span><button onClick={() => void logout()}><LogOut size={16} /> Sign out</button></div></header>
+      <header className="admin-topbar"><a className="brand" href={basePath}><span className="brand-mark"><Flame size={23} /><Droplets size={18} /></span><span className="brand-name">ELIAS <b>FIRE &amp; PLUMBING</b><small>WEBSITE ADMIN</small></span></a><div className="admin-user"><span>{sessionUser.email}</span><button onClick={() => void logout()}><LogOut size={16} /> Sign out</button></div></header>
       <div className="container admin-content">
-        <div className="admin-title-row"><div><p className="eyebrow"><span className="eyebrow-dot" />Website management</p><h1>Welcome back.</h1><p>Update your website content, add project photos, and review customer requests.</p></div><a className="button button-outline" href="/" target="_blank" rel="noreferrer">View website <ArrowRight size={16} /></a></div>
+        <div className="admin-title-row"><div><p className="eyebrow"><span className="eyebrow-dot" />Website management</p><h1>Welcome back.</h1><p>Update your website content, add project photos, and review customer requests.</p></div><a className="button button-outline" href={basePath} target="_blank" rel="noreferrer">View website <ArrowRight size={16} /></a></div>
         {adminMessage && <p className={adminMessage.includes('could not') || adminMessage.includes('failed') ? 'admin-alert error-alert' : 'admin-alert'}>{adminMessage}</p>}
 
         <section className="admin-card">

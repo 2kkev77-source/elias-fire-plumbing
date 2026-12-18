@@ -56,4 +56,10 @@ The public website can be previewed without Supabase, but forms and admin login 
 
 Build with `npm run build` and deploy the generated `dist` directory to a static host that supports SPA rewrites (for example, route `/admin` to `index.html`). Set the two `VITE_` variables in the host's build environment.
 
+### GitHub Pages
+
+The repository includes a GitHub Actions workflow for GitHub Pages. In the repository settings, open **Pages**, set **Build and deployment → Source** to **GitHub Actions**, and save. The workflow deploys on each push to `main`; the site URL will be `https://2kkev77-source.github.io/elias-fire-plumbing/`.
+
+To enable Supabase features on Pages, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository **Variables** under **Settings → Secrets and variables → Actions → Variables**. These are public frontend settings; never add a service-role key or Resend key there.
+
 The sender address must belong to a domain verified with Resend. Customer submissions are saved in Supabase before the email notification is attempted, so an email-provider issue does not erase the request; the form reports that case rather than showing a false success.
