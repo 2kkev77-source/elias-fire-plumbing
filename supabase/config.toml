@@ -1,0 +1,4 @@
+project_id = "elias-fire-plumbing"
+
+[functions.submit-lead]
+verify_jwt = false
